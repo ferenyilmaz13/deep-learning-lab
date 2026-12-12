@@ -1,29 +1,29 @@
-# 🚀 Mini-GPT: PyTorch ile Sıfırdan Transformer / GPT Mimarisi
+# Mini-GPT: Transformer / GPT Architecture from Scratch with PyTorch
 
-Bu proje, Transformer Decoder (GPT) mimarisinin **PyTorch** kullanılarak herhangi bir hazır yüksek seviyeli model kütüphanesi (Hugging Face vb.) olmadan, **sıfırdan adım adım** kodlanmış hafif ve eğitilebilir bir uygulamasıdır. 
+*[Türkçe Dokümantasyon için tıklayın (README_TR.md)](./README_TR.md)*
 
-Proje, karakter tabanlı (character-level) bir otoregresif dil modeli olarak çalışmakta; verilen girdi metinleri (prompt) üzerinden olasılıksal metin üretimi gerçekleştirmektedir.
+This project is a lightweight, trainable implementation of the Transformer Decoder (GPT) architecture coded step-by-step from scratch using PyTorch, without relying on any high-level model libraries (such as Hugging Face).
 
----
+Operating as a character-level autoregressive language model, it performs probabilistic text generation based on a given input prompt.
 
-## 🛠️ Mimari ve Teknik Özellikler
+## Architectural & Technical Features
 
-- **Causal Self-Attention:** Gelecekteki karakterlerin görülmesini engelleyen alt üçgen maskeleme (*causal mask*) mekanizması.
-- **Multi-Head Attention:** Metindeki farklı bağlamsal ilişkileri eşzamanlı öğrenebilen çok başlıklı dikkat yapısı.
-- **Positional & Token Embeddings:** Karakter dizilimindeki hem anlamsal hem de konumsal bilgiyi vektör uzayına aktarma.
-- **Transformer Block:** Artık bağlantılar (*Residual Connections*), *Layer Normalization* ve *Feed-Forward Neural Networks (FFN)* ile desteklenmiş blok yapısı.
-- **Dinamik Konfigürasyon Yönetimi:** Model eğitimi sırasında kullanılan hiperparametrelerin (`n_embd`, `n_head`, `n_layer`, `block_size`) sözlük (`vocab.pkl`) dosyasıyla otomatik senkronizasyonu.
-- **Temperature Scaling Inference:** Üretim sırasında metin çeşitliliğini/kararlılığını kontrol eden sıcaklık parametreli otoregresif çıkarım (`generate.py`).
+* **Causal Self-Attention:** Lower-triangular masking mechanism (`causal mask`) that prevents tokens from attending to future characters during training.
+* **Multi-Head Attention:** Multi-headed attention structure capable of learning diverse contextual relationships in text simultaneously.
+* **Positional & Token Embeddings:** Projects both semantic identity and positional sequence information of characters into a dense vector space.
+* **Transformer Block:** Modular decoder block reinforced with Residual Connections, Layer Normalization, and Feed-Forward Neural Networks (FFN).
+* **Dynamic Configuration Management:** Automatic synchronization of model hyperparameters (`n_embd`, `n_head`, `n_layer`, `block_size`) with the vocabulary dictionary (`vocab.pkl`) during training.
+* **Temperature Scaling Inference:** Autoregressive text generation (`generate.py`) utilizing a temperature parameter to control output diversity and determinism.
 
----
-
-## 📁 Proje Yapısı
+## Project Structure
 
 ```text
-mini_gpt/
-├── model.py      # Self-Attention, Multi-Head Attention, Block ve MiniGPT sınıfları
-├── train.py      # Veri işleme, model eğitimi ve ağırlık kaydetme döngüsü
-├── generate.py   # Eğitilmiş modeli yükleyip anında metin üreten çıkarım kodu
-├── input.txt     # Eğitimde kullanılan metin veri seti (örn: TinyShakespeare)
-├── .gitignore    # Sanal ortam ve eğitilmiş model ağırlıklarını hariç tutan yapı
-└── README.md     # Proje dokümantasyonu
+02-pytorch-mini-gpt/
+├── model.py      # Self-Attention, Multi-Head Attention, Block, and MiniGPT classes
+├── train.py      # Data preprocessing, training loop, and checkpoint saving
+├── generate.py   # Inference script to load the trained model and generate text
+├── input.txt     # Training text corpus (e.g., TinyShakespeare)
+├── test_files/   # Unit tests and verification scripts
+├── README.md     # English project documentation
+└── README_TR.md  # Turkish project documentation
+```
